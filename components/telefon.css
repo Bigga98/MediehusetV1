@@ -321,7 +321,7 @@
 /* 28. nov: video- og bildekortene får samme bredde som hero-bildet (11 px ut på hver side). */
 .mgtl__kort.mgtl__media { width: calc(100% + 22px); margin-left: -11px; margin-right: -11px; border-radius: 3px; }
 
-/* 29. nov: ny brødtekst fra Figma «Telefonside – Mediegruppen (Fin-format)»: Instrument Sans 600, 16 px, auto linjehøyde, 0 % bokstavavstand. Fargene beholdes per seksjon. */
+/* 29. nov: ny brødtekst fra Figma «Telefonside – Mediegruppen (Fin-format)»: Instrument Sans 600, 16/20 px (Figma «auto» = 20 px), 0 % bokstavavstand. Fargene beholdes per seksjon. */
 .mgtl__p,
 .mgtl__hero .mgtl__p,
-.mgtl__hero.mgtl__mork .mgtl__p { font-weight: 600; font-size: 16px; line-height: normal; letter-spacing: 0; word-spacing: normal; }
+.mgtl__hero.mgtl__mork .mgtl__p { font-weight: 600; font-size: 16px; line-height: 20px; letter-spacing: 0; word-spacing: normal; }
