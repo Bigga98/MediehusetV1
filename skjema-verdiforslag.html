@@ -8,7 +8,15 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     gtag('js', new Date());
-    gtag('config', 'G-37E65GTWHJ');
+    /* Intern trafikk: åpne mediegruppen.no/?intern=1 én gang per enhet (?intern=0 angrer). Lokale tester merkes automatisk. */
+    var mgIntern = false;
+    try {
+      var mgQ = new URLSearchParams(location.search).get('intern');
+      if (mgQ === '1') localStorage.setItem('mg_intern', '1');
+      if (mgQ === '0') localStorage.removeItem('mg_intern');
+      mgIntern = localStorage.getItem('mg_intern') === '1' || location.protocol === 'file:' || /^(localhost|127\.|192\.168\.|10\.|\[::1\])/.test(location.hostname);
+    } catch (e) {}
+    gtag('config', 'G-37E65GTWHJ', mgIntern ? { traffic_type: 'internal' } : {});
   </script>
   <script src="components/ga-hendelser.js?v=1" defer></script>
   <meta charset="UTF-8" />
